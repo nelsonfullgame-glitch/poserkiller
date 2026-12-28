@@ -6,3 +6,10 @@ Sons gravados usados no jogo, todos em domínio público (CC0 1.0):
 Trilhas e demais efeitos: criados por código para o jogo.
 
 Vinheta de abertura (vinheta.mp3): gravações CC0 dos pacotes "100 CC0 wood/metal SFX" e "75 CC0 breaking/falling/hit SFX" (coleção free-sfx-library), mais o sino da tampa sintetizado para o jogo.
+
+Gary, passos e clima (também CC0 1.0):
+- Vozes de dano e de morte: "Grunts of male death and pain", thebardofblasphemy (OpenGameArt), via github.com/zuujis-cc0/opengameart-sound-effect-11
+- Impacto e queda do corpo: "Impact Sounds", Kenney; "Retail Therapy", Ben Burnes
+- Passos: "Impact Sounds", Kenney; cascalho de lolamadeus (freesound.org 179341) e areia de worthahep88 (freesound.org 319224), via github.com/AntumMT/mod-sounds
+- Trovões: bajko (freesound.org 399656) e Josh74000MC (freesound.org 475094), via github.com/AntumMT/mod-sounds; estouro do pacote "25 CC0 bang SFX", via github.com/Robj1925/free-sfx-library
+- Vento: criado por código para o jogo.

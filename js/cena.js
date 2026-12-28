@@ -46,7 +46,8 @@ let gfx=store.get('gfx',0),lv=gfx?[0,0,2,3][gfx]:store.get('lv',1),RT={};
 const qs=new THREE.Scene(),qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qm=new THREE.Mesh(new THREE.BufferGeometry());qm.geometry.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));qm.frustumCulled=false;qs.add(qm);
 const pm=(un,f)=>new THREE.ShaderMaterial({uniforms:Object.fromEntries(Object.entries(un).map(([k,v])=>[k,{value:v}])),vertexShader:'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;\n'+f,depthTest:false,depthWrite:false});
 const V2=()=>new THREE.Vector2(),IV=new THREE.Matrix4(),VP=new THREE.Matrix4(),WP='uniform mat4 iv;vec3 wp(vec2 q,float d){vec4 h=iv*vec4(vec3(q,d)*2.-1.,1.);return h.xyz/h.w;}\n';
-const mAO=pm({d:null,iv:IV,vp:VP,cp:cam.position},WP+`uniform sampler2D d;uniform mat4 vp;uniform vec3 cp;
+/* a profundidade precisa de highp: sem isso o celular lê em meia precisão e a oclusão vira listras no chão */
+const mAO=pm({d:null,iv:IV,vp:VP,cp:cam.position},WP+`uniform highp sampler2D d;uniform mat4 vp;uniform vec3 cp;
 void main(){float z=texture2D(d,u).r;if(z>.9999){gl_FragColor=vec4(1.);return;}vec3 p=wp(u,z),n=normalize(cross(dFdx(p),dFdy(p)));if(dot(n,cp-p)<0.)n=-n;
  float r=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283,o=0.;
  for(int i=0;i<10;i++){float f=float(i),a=r+f*2.4,h=(f+.5)/10.;vec3 t=normalize(abs(n.y)>.9?vec3(1.,0.,0.):cross(n,vec3(0.,1.,0.))),b=cross(n,t);
@@ -54,7 +55,7 @@ void main(){float z=texture2D(d,u).r;if(z>.9999){gl_FragColor=vec4(1.);return;}v
   float dl=length(q-cp)-length(w-cp);o+=step(.025,dl)*smoothstep(1.6,.4,dl);}
  gl_FragColor=vec4(vec3(1.-o/10.),1.);}`);
 /* junta oclusão, desfoque de velocidade e neblina baixa iluminada pelos faróis */
-const mRE=pm({c:null,d:null,ao:null,n:TN,iv:IV,vp:VP,px:V2(),fc:now.fog,cp:cam.position,k:new THREE.Vector4(),v:new THREE.Vector4(),s:0,t:0,uB:U.uB.value},WP+`uniform sampler2D c,d,ao,n;uniform mat4 vp;uniform vec2 px,uB;uniform vec3 fc,cp;uniform vec4 k,v;uniform highp float s;uniform float t;
+const mRE=pm({c:null,d:null,ao:null,n:TN,iv:IV,vp:VP,px:V2(),fc:now.fog,cp:cam.position,k:new THREE.Vector4(),v:new THREE.Vector4(),s:0,t:0,uB:U.uB.value},WP+`uniform sampler2D c,ao,n;uniform highp sampler2D d;uniform mat4 vp;uniform vec2 px,uB;uniform vec3 fc,cp;uniform vec4 k,v;uniform highp float s;uniform float t;
 void main(){float z=texture2D(d,u).r;vec3 x=texture2D(c,u).rgb;vec3 p=wp(u,z);float D=max(0.,-p.z-6.);D*=D;vec3 q0=p-vec3(uB*D,0.);bool van=abs(q0.x-v.x)<1.35&&q0.z<2.75&&q0.z>-2.75&&q0.y>.08;
  if(k.z>0.&&z<.9999&&!van){vec4 h=vp*vec4(p-vec3(0.,0.,v.y),1.);vec2 m=(h.xy/h.w*.5+.5-u);float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5,w=1.;
   for(int i=0;i<7;i++){vec2 q=u+m*((float(i)+j+.5)/7.-.5);float g=step(z-.0025,texture2D(d,q).r);x+=min(texture2D(c,q).rgb,3.)*g;w+=g;}x/=w;}

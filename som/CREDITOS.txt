@@ -1,0 +1,8 @@
+Sons gravados usados no jogo, todos em domínio público (CC0 1.0):
+- Vozes dos zumbis: "zombie growl / damage / death", Under7dude (freesound.org 163440, 163442, 163444, 163445, 163447); "undead moan", AntumDeluge (opengameart.org/node/81246). Via github.com/AntumMT/mod-sounds
+- Splash e golpes: "Micro Pack - Melon", Ben Burnes e CaptSubtle; "Retail Therapy", Ben Burnes
+- Pancadas: "Impact Sounds", Kenney (kenney.nl)
+- Água, madeira, terra e pedras: pacotes CC0 reunidos em lavender-cc0-sounds. Via github.com/Robj1925/free-sfx-library
+Trilhas e demais efeitos: criados por código para o jogo.
+
+Vinheta de abertura (vinheta.mp3): gravações CC0 dos pacotes "100 CC0 wood/metal SFX" e "75 CC0 breaking/falling/hit SFX" (coleção free-sfx-library), mais o sino da tampa sintetizado para o jogo.

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poser Killer</title>
+<meta name="claude:search" content="Jogo de carro arcade em 3D para celular: a pessoa dirige uma van preta e vermelha numa estrada à noite, atropela zumbis, desvia de carros abandonados, coleta pedais de guitarra que enchem o boost, soma combos e enfrenta um chefe gigante. Tem garagem com a van girando, melhorias, sete fases que alternam a van e trechos a pé em vista isométrica com o guitarrista Gary Holt, que usa a guitarra como machado contra ondas de zumbis (cemitério, milharal, cidade em chamas), neblina, asfalto molhado com reflexo e trilha pesada. Clima de terror e rock dos anos 80, parecido com Carmageddon e Zombie Highway.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Creepster&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script src="js/idioma.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="lay" id="dor"></div>
+<div class="lay" id="hud" hidden>
+ <div class="top">
+  <div class="esq">
+   <div class="num" id="pts">0</div>
+   <div class="vida"><svg viewBox="0 0 40 20"><path d="M2 15V7l3-4h22l7 6 4 1.500V15h-3a4 4 0 0 0-8 0H14a4 4 0 0 0-8 0z"/><circle cx="10" cy="15.500" r="3"/><circle cx="31" cy="15.500" r="3"/></svg><div class="bar"><i id="vb"></i></div></div>
+   <div class="cb"><b id="mu">x1</b><div class="fio"><i id="ct"></i></div></div>
+  </div>
+  <div class="dir"><button id="bPausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+ </div>
+ <div id="meta" role="img"><span id="pl"></span><u class="ped"></u></div>
+ <div id="kl"></div>
+ <div id="chefe" hidden><span>O Coveiro</span><div class="bar"><i id="cb"></i></div></div>
+ <div id="cartao"><h2></h2><p></p></div>
+ <div id="grito" class="gt"></div>
+ <div id="vel"><b id="kmh">0</b><small>km/h</small></div>
+ <div id="poderes" class="pe"></div>
+ <div id="siga" class="gt"><svg viewBox="0 0 40 34"><path d="M20 2 38 20H27v12H13V20H2z"/></svg>Siga</div>
+ <div id="joy"><i></i></div>
+ <button class="act pe" id="bSolo" aria-label="Solo"><svg viewBox="0 0 34 34"><path d="M20 1 6 19h9l-3 14 16-19h-9z"/></svg>Solo</button>
+ <button class="act pe" id="bGolpe" aria-label="Golpe"><svg viewBox="0 0 34 34"><path d="M31 1l2 2-3 4-2 0-9 8c3 2 2 5-1 7-2 1-1 3-2 5-2 4-7 6-11 3-4-4-2-9 2-11 2-1 3 0 5-2 1-3 4-4 6-2l8-9 0-2z"/></svg>Golpe</button>
+ <button id="bTurbo" aria-label="Boost"><span class="fogo"></span><i class="bb"></i><svg class="led" viewBox="-64 -64 128 128" aria-hidden="true"></svg><i class="bc"></i><b>Boost</b></button>
+</div>
+<div class="lay" id="vidro" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><path d="M50 46 38 30 30 8 22 0M50 46 58 26 55 10 62 0M50 46 70 34 84 32 100 20M50 46 74 52 86 60 100 58M50 46 62 66 60 82 70 100M50 46 44 68 34 80 30 100M50 46 28 52 14 48 0 56M50 46 30 38 12 30 0 32M38 30 58 26 70 34 74 52 62 66 44 68 28 52 30 38 38 30M30 8 55 10 84 32 86 60 60 82 34 80 14 48 12 30 30 8"/></svg><img src="img/cabeca.png" alt=""></div>
+<div class="lay" id="clarao"></div>
+
+<div id="avS" class="on meio" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 8c2 2 2 6 0 8l1.500 1.500c3-3 3-8 0-11z"/></svg>Toque na tela para ligar o som</div>
+<div class="lay" id="vin"><div id="vL"><p id="vT">Carregando</p><div class="bar"><i id="vP"></i></div></div></div>
+<script>/* carregamento: os arquivos do jogo valem 40% da barra; imagens, sons e cena, o resto */
+var CARGA={n:0,p:0,vai:function(p){this.p=Math.max(this.p,p);document.getElementById('vP').style.transform='scaleX('+this.p+')';document.getElementById('vT').textContent=TX('Carregando')+' '+Math.round(this.p*100)+'%'}};CARGA.vai(0);
+document.addEventListener('load',function(e){if(e.target.tagName=='SCRIPT')CARGA.vai(Math.min(.4,++CARGA.n/19*.4))},true);
+document.addEventListener('error',function(e){if(e.target.tagName=='SCRIPT'&&/js\//.test(e.target.src)&&!/three/.test(e.target.src))document.getElementById('vT').textContent=TX('Sem conexão: recarregue')},true)</script>
+
+<div class="lay tela" id="titulo">
+ <div id="idi"><button type="button" class="tc" id="tcT" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="e" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/><path class="s" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button><button type="button" id="idB" aria-haspopup="true" aria-expanded="false"></button><div id="idL" hidden></div></div>
+ <img src="img/logo.png" alt="Poser Killer" width="1024" height="582">
+ <p>O que anda na neblina já morreu</p>
+ <div class="sp"></div>
+ <button class="go" id="bGo" disabled>Carregando</button>
+ <button class="alt gf">Gráficos</button>
+ <div class="how">Arraste o dedo para dirigir. <span id="rec"></span></div>
+</div>
+
+<div class="lay" id="garagem" hidden>
+ <div class="hd"><button id="gVolta"><svg viewBox="0 0 150 72" aria-hidden="true"><path class="ad" d="M4 30 31 5 143 3 146 53 139 54 138 63Q135 69 132 63L131 54 112 55 111 66Q107 73 103 66L102 55 74 56 73 61Q70 66 67 61L66 56 32 57z"/><path class="ch" d="M10 30 33 10 138 8 141 48 34 52z"/><path class="sg" d="M33 40Q45 46 58 41T86 42 112 40 140 41L141 48 137 48 136 61Q135 64 134 61L133 49 109 50 108 65Q107 68 106 65L105 50 72 51 71 60Q70 62 69 60L68 51 34 52 22 41z"/><path class="ri" d="M40 14 62 13M118 12 134 11M24 28 28 24"/></svg><span>Início</span></button><div><small>Seus pontos</small><div class="num" id="sal">0</div></div></div>
+ <div id="pn">
+  <div id="fs"></div>
+  <div id="ab" role="tablist" aria-label="Melhorias"></div>
+  <div id="sc"></div>
+  <button class="go" id="bVai">Pegar a estrada</button>
+ </div>
+</div>
+<div class="lay tela dim" id="pausa" hidden><h2>Pausado</h2><button class="go" id="bCont">Continuar</button><button class="alt" id="bSom">Som: ligado</button><button class="alt gf">Gráficos</button><button class="alt tc" id="tcP" hidden></button><div id="idP" role="group" aria-label="Idioma"></div><button class="alt" id="bSai">Voltar à garagem</button></div>
+<div class="lay tela dim" id="fim" hidden><h2 id="eT"></h2><div id="nota" class="gt"></div><ul id="res"></ul><button class="go" id="bDe"></button><button class="alt" id="bGar">Ir à garagem</button></div>
+
+<script>IDI.liga()</script>
+<script src="js/tela.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.149.0/build/three.min.js"><\/script>')</script>
+<script>if(!window.THREE){document.getElementById('bGo').textContent=TX('Sem conexão: recarregue');document.getElementById('vin').hidden=true}</script>
+<script src="js/lib.js"></script>
+<script src="js/van.js"></script>
+<script src="js/pedal.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/molde.js"></script>
+<script src="js/zumbi01.js"></script>
+<script src="js/zumbi02.js"></script>
+<script src="js/gary.js"></script>
+<script src="js/cena.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/som.js"></script>
+<script src="js/palco.js"></script>
+<script src="js/ape.js"></script>
+<script src="js/vinheta.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>
